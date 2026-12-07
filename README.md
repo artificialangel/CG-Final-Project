@@ -10,10 +10,10 @@ Pemain mengendalikan seekor bebek yang berlari di atas track tak berujung, berpi
 
 ## Tim
 
-| Nama | NRP | Peran |
-|---|---|---|
-| Fathiya Nayla Husna Wibowo | 5025241204 | Dev A: Gameplay / C# |
-| Jeihan Shawmy Prasetya | 5025241132 | Dev B: Visual / UI |
+| Nama | NRP | Peran | Akun |
+|---|---|---| ---|
+| Fathiya Nayla Husna Wibowo | 5025241204 | Dev A: Gameplay / C# | [@artificialangel](https://github.com/artificialangel) | 
+| Jeihan Shawmy Prasetya | 5025241132 | Dev B: Visual / UI | [@jeipra](https://github.com/jeipra) | 
 
 ---
 
