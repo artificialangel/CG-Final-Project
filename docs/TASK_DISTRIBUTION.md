@@ -1,103 +1,88 @@
-# Pembagian Tugas (Task Distribution)
+# Task Distribution
 
-Proyek: **Duck Runner** (Unity 3D, C#)
-Pola kerja: **berurutan**. Dev A mengerjakan gameplay dengan objek placeholder, lalu menyerahkan ke Dev B untuk visual dan UI.
+Project: **Duck Runner** (Unity 3D, C#)
+Way of working: **sequential**. Dev A builds the gameplay first, then hands the project over to Dev B for visuals and UI.
+Deadline: **Tuesday, 22 December 2026**
 
-| Peran | Nama | Fokus |
+| Role | Name | Focus |
 |---|---|---|
-| Dev A | Fathiya Nayla Husna Wibowo | Gameplay dan logika C# |
-| Dev B | Jeihan Shawmy Prasety | Visual, shader, partikel, UI |
+| Dev A | Fathiya Nayla Husna Wibowo | Gameplay and C# logic |
+| Dev B | Jeihan Shawmy Prasetya | Visuals, lighting, UI, report |
 
-Centang `[x]` jika tugas selesai.
+Tick `[x]` when a task is done.
 
 ---
 
-## Fase 1: Gameplay dengan placeholder (Hari 1-6) — Dev A
+## Phase 1: Gameplay with primitive objects (Sat 19 - Sun 20 Dec) — Dev A
+
+All objects are Unity primitives. Objects are told apart by shape and size.
 
 ### Setup
-- [x] Buat proyek Unity (URP) dan repository Git
-- [x] Buat struktur folder `Assets/` dan branch masing-masing
+- [x] Create the Unity project (URP) and Git repository
 
-### Gerak pemain
-- [ ] Gerak pindah 3 lane (kiri/kanan)
-- [ ] Lompat
-- [ ] Slide
-- [ ] Roll
-- [ ] Kamera third-person mengikuti pemain
+### Player
+- [x] Forward movement and 3-lane switching
+- [x] Jump (Rigidbody, gravity)
+- [x] Duck tilts when changing lanes (rotation)
+- [x] Follow camera (with Rigidbody interpolation fix)
 
-### Track
-- [ ] Script `TrackSpawner` (spawn chunk di depan, daur ulang yang di belakang)
-- [ ] Object pooling untuk chunk
-- [ ] Chunk placeholder (minimal 3 varian)
-- [ ] Peningkatan kecepatan bertahap
+### Road
+- [x] Road chunk spawner (spawn ahead, recycle behind)
+- [x] Side walls and trees on the road chunk
 
-### Rintangan dan koin
-- [ ] Spawn rintangan di lane acak
-- [ ] Spawn koin
-- [ ] Deteksi tabrakan rintangan
-- [ ] Pengumpulan koin
+### Obstacles
+- [x] Low and tall obstacle prefabs, spawning and recycling
+- [x] Obstacle collision and game over
+- [x] Obstacle rows (1 to 3 obstacles) and difficulty ramp (speed up, spawn interval down)
+- [x] Medium obstacle (not jumpable), every row has at least one empty or low lane
 
-### Alur game
-- [ ] Skor dan penghitung koin
-- [ ] Game over
-- [ ] Restart
-- [ ] Event untuk dipakai Dev B: `OnJump`, `OnSlide`, `OnCoinCollected`, `OnCrash`
+### Ducklings
+- [x] Duckling prefab and random spawning (never on top of an obstacle)
+- [x] Collection and squash on collect (scaling)
+- [x] Trail follow with delay (AI)
+- [x] Obstacle hit removes the last duckling, game over at 0 ducklings
 
-### Persiapan serah terima (Hari 6)
-- [ ] Semua objek dibuat sebagai prefab bernama jelas (`Duck`, `Coin`, `Obstacle_*`, `TrackChunk_*`)
-- [ ] Model dipisah sebagai child dari objek ber-script
-- [ ] Tulis catatan singkat: daftar script dan parameter di Inspector
-- [ ] Merge ke `main` dan beri tahu Dev B
+### Handoff (Sun 20 Dec)
+- [x] Play test everything and fix bugs
+- [x] Commit and merge to `main`, notify Dev B
+- [x] Write a short handoff note: list of scripts, how they depend on each other, main Inspector values
 
 ---
 
-## Fase 2: Visual, UI, dan bonus (Hari 7-12) — Dev B
+## Phase 2: Visuals, UI and report (Mon 21 - Tue 22 Dec) — Dev B
 
-### Aset dan bebek
-- [ ] Cek model bebek beranimasi (disarankan sudah dicek sejak Hari 1)
-- [ ] Ganti placeholder bebek dengan model bebek
-- [ ] Animator: lari, lompat, slide, roll
-- [ ] Ganti placeholder koin, rintangan, dan chunk track dengan aset asli
-- [ ] Catat sumber dan lisensi setiap aset
-
-### Materi dan pencahayaan
-- [ ] Material dan tekstur track, bangunan, koin (emisif)
+### Look and lighting
+- [ ] Textures and materials on all assets (note source and license of each)
 - [ ] Directional light
-- [ ] Point light (koin atau lampu)
-- [ ] Spot light (terowongan atau power-up)
-
-### Bonus
-- [ ] Shader curved-world (Shader Graph)
-- [ ] Partikel: debu langkah
-- [ ] Partikel: kilau koin
-- [ ] Partikel: efek tabrakan
-- [ ] Procedural Modeling: geometri dibangkitkan lewat kode (tinggi bangunan atau terowongan)
+- [ ] Point light
+- [ ] `C` key toggles follow camera and top view
+- [ ] Duck bob animation
 
 ### UI
-- [ ] HUD: skor, koin, kecepatan
-- [ ] Menu utama
-- [ ] Menu pause
-- [ ] Layar game over
-- [ ] Layar Help (daftar kontrol)
-
-### Tambahan
-- [ ] Tema lingkungan kedua (pergantian warna atau material)
+- [ ] HUD: duckling counter and score
+- [ ] Start menu (Start, Help buttons)
+- [ ] Game over screen with Restart button
+- [ ] Help / Controls panel
+- [ ] Achievement logic and popup (only at 5, 25 and 50 ducklings)
 
 ---
 
-## Fase 3: Finalisasi (Hari 13-14) — Berdua
+## Phase 3: Finalization (Tue 22 Dec) — Both
 
-- [ ] Playtest dan perbaikan bug
-- [ ] Verifikasi checklist persyaratan minimum (lihat README)
-- [ ] Rekam video demonstrasi
-- [ ] Susun slide presentasi (15 menit, sesuai format di dokumen tugas)
-- [ ] Lengkapi README: sumber aset, penggunaan AI, referensi
-- [ ] Build akhir dan push ke GitHub
+- [ ] Final play test and bug fixes
+- [ ] Verify the minimum requirements checklist (see README)
+- [ ] Build and test on another machine
+- [ ] Record the demonstration video
+- [ ] Prepare the presentation slides (15 minutes, following the format in the assignment document)
+- [ ] Complete the README: asset sources, use of AI, references
+- [ ] Final build and push to GitHub
 
 ---
 
-## Risiko yang perlu dipantau
+## Risks to watch
 
-- [ ] Model bebek dengan animasi sudah dipastikan tersedia
-- [ ] Shader curved-world berjalan, atau sudah ada rencana cadangan (track datar)
-- [ ] Tidak ada fitur tambahan di luar daftar sebelum Hari 11 selesai
+- [ ] Primitive-only assets may not count as "3D objects" under the rubric. Confirm with the lecturer.
+- [ ] Difficulty tuning: 3-obstacle rows at maximum speed must still be passable (check `minRowDistance`).
+- [ ] No buffer day: if Dev A is not done by Sunday evening, Dev B's time is cut.
+- [ ] Achievement popups at 25 and 50 ducklings need enough ducklings in the pool (pool size of at least 60).
+- [ ] No extra features beyond this list before the core checklist is complete.
