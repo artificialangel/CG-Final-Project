@@ -13,7 +13,7 @@ Tick `[x]` when a task is done.
 
 ---
 
-## Phase 1: Gameplay with primitive objects (Sat 19 - Sun 20 Dec) — Dev A
+## Phase 1: Gameplay with primitive objects (Sat 19) — Dev A
 
 All objects are Unity primitives. Objects are told apart by shape and size.
 
@@ -42,14 +42,14 @@ All objects are Unity primitives. Objects are told apart by shape and size.
 - [x] Trail follow with delay (AI)
 - [x] Obstacle hit removes the last duckling, game over at 0 ducklings
 
-### Handoff (Sun 20 Dec)
+### Handoff
 - [x] Play test everything and fix bugs
 - [x] Commit and merge to `main`, notify Dev B
 - [x] Write a short handoff note: list of scripts, how they depend on each other, main Inspector values
 
 ---
 
-## Phase 2: Visuals, UI and report (Mon 21 - Tue 22 Dec) — Dev B
+## Phase 2: Visuals, UI and report (Sun 20) — Dev B
 
 ### Look and lighting
 - [ ] Textures and materials on all assets (note source and license of each)
@@ -67,7 +67,7 @@ All objects are Unity primitives. Objects are told apart by shape and size.
 
 ---
 
-## Phase 3: Finalization (Tue 22 Dec) — Both
+## Phase 3: Finalization (Mon 21) — Both
 
 - [ ] Final play test and bug fixes
 - [ ] Verify the minimum requirements checklist (see README)
