@@ -1,10 +1,10 @@
-# Duck Runner
+# Duckleling
 
 A 3D *endless runner* built with **Unity 3D (C#)** for the **Computer Graphics (Grafika Komputer)** final project (Department of Informatics, Institut Teknologi Sepuluh Nopember).
 
-The player controls a duck that runs forward automatically on an endless road. The duck switches between 3 lanes, jumps, and collects ducklings that spawn along the road. Collected ducklings trail behind the duck and copy its lane changes and jumps with a delay. Hitting an obstacle costs the last duckling in the trail, and hitting an obstacle with no ducklings ends the game. Obstacles and speed get harder over time.
+The player controls a duck that runs forward automatically on an endless road. The duck switches between 3 lanes, jumps, and collects ducklings that spawn along the road. Collected ducklings trail behind the duck and follow its lane changes and jumps with a delay. Hitting an obstacle costs the last duckling in the trail, and hitting an obstacle with no ducklings ends the game. Obstacles and speed get harder over time.
 
-> Status: in progress. See [`docs/TASK_DISTRIBUTION.md`](docs/TASK_DISTRIBUTION.md) for the task checklist. Deadline: Tuesday, 22 December 2026.
+> Status: playable build. See [`docs/TASK_DISTRIBUTION.md`](docs/TASK_DISTRIBUTION.md) for the task checklist and [`docs/HANDOFF.md`](docs/HANDOFF.md) for the technical handoff. Deadline: Tuesday, 22 December 2026.
 
 ---
 
@@ -20,14 +20,19 @@ The player controls a duck that runs forward automatically on an endless road. T
 ## Platform
 
 - Unity 3D (C#), Universal Render Pipeline (URP)
-- Unity version: 6.6
+- Unity version: `6000.6.10f1`
 
 ## How to Run
 
 1. Clone this repository.
 2. Open the project folder with Unity Hub using the same Unity version.
-3. Open the main scene: `Assets/Scenes/` _(fill in the scene name)_.
+3. Open the main scene: `Assets/Scenes/SampleScene.unity`.
 4. Press **Play**.
+
+## Links
+
+- **Demo Video:** _(paste video link here)_
+- **Game Download:** _(paste build/download link here)_
 
 ---
 
@@ -73,29 +78,35 @@ Commit small and often, with one thing per commit. Always commit the `.meta` fil
 
 ## Gameplay
 
-- The duck runs forward automatically. Speed increases gradually over time.
-- Ducklings spawn at random in the 3 lanes (never on top of an obstacle). Touching one collects it, and it joins the trail behind the duck.
-- There are 3 obstacle types:
-  - **Low obstacle:** can be jumped over.
-  - **Medium obstacle:** cannot be jumped over, change lanes.
-  - **Tall obstacle:** cannot be jumped over, change lanes.
-- Obstacles come in rows of 1 to 3. Every row always has at least one lane that is empty or has a low obstacle, so it can always be passed.
-- Hitting an obstacle removes the last duckling in the trail. Hitting one with 0 ducklings is game over.
-- There is no win state. Achievement popups appear at 5, 25 and 50 ducklings collected.
+- The game starts in the **Menu** state (`Start` / `Help` on the left side of the pixel-art background). Nothing moves until **Start** is selected.
+- The duck runs forward automatically along `+Z`. Speed ramps up gradually from `8` to `20` units/sec (`+0.25/s`), and the obstacle spawn interval ramps down from `1.0s` to `0.4s` (`-0.02/s`, `minRowDistance = 6`).
+- Ducklings spawn at random in the 3 lanes (`x = -2, 0, 2`) and never overlap active obstacles (and vice versa). Idle ducklings hop in place (`DucklingIdleJump`). Touching a duckling plays a squash-and-restore animation and a yellow sparkle burst, and adds it to the trail behind the duck.
+- Collected ducklings trail behind the duck (`DucklingTrail`): each duckling copies the duck's lane (`X`) and jump height (`Y`) from earlier in a timestamped history buffer (`followDelay = 0.15s`, `spacing = 0.8`).
+- There are 3 obstacle types in `ObstacleSpawner` (`Low`, `Medium`, `Tall`):
+  - **Low obstacle:** jumpable (`0.5` high in `LowObstacle.prefab`).
+  - **Medium obstacle:** not jumpable (`2.6` high in `MediumObstacle.prefab`); change lanes.
+  - **Tall obstacle:** not jumpable (`3.0` high in `TallObstacle.prefab`); change lanes.
+- Obstacles spawn in weighted rows of 1 to 3 (`40 / 40 / 20`). Every 3-obstacle row forces at least one `Low` obstacle, so every row always has at least one lane that is empty or jumpable.
+- Hitting an obstacle plays an orange-red particle burst, deactivates that obstacle, and removes the last duckling in the trail (returned to the pool). Hitting an obstacle with `0` ducklings ends the run (`GameOver`).
+- There is no win state. Score counts whole units of forward distance traveled (`ScoreTracker`).
+- Achievement popups appear once per run at **5**, **25**, and **50** ducklings collected (`AchievementPopup`).
+- The high score is saved locally with `PlayerPrefs` under the key `"HighScore"` and shown as `Best: N` on both the start menu and the game over screen.
 
 ---
 
 ## Controls
 
-| Key | Action |
+| Input | Action |
 |---|---|
 | `A` / `←` | Move one lane left |
 | `D` / `→` | Move one lane right |
-| `Space` | Jump |
+| `Space` | Jump (only during gameplay; does not start the game from the menu) |
 | `C` | Toggle between follow camera and top view |
-| Mouse | Click buttons in the menu and UI (Start, Restart, Help) |
+| `W` / `S` or `↑` / `↓` | Move selection cursor in menus (`MenuCursor`) |
+| `Enter` / Numpad `Enter` | Select the highlighted menu button (`Start`, `Help`, `Close`, `Restart`) |
+| Mouse | Hover moves the menu cursor; click selects buttons (`Start`, `Help`, `Close`, `Restart`) |
 
-The Help / Controls panel is opened from the Help button.
+The Help / Controls panel is opened from the **Help** button on the start menu.
 
 ---
 
@@ -103,24 +114,24 @@ The Help / Controls panel is opened from the Help button.
 
 | Requirement | Implementation |
 |---|---|
-| 3D objects (min. 5 distinct assets) | Duck body, beak, duckling, low obstacle, medium obstacle, tall obstacle, road, side wall, tree (all built from Unity primitives) |
-| Transformations | Translation (forward movement, lane switching), rotation (the duck tilts when changing lanes), scaling (a duckling squashes when collected) |
-| Camera and navigation | Third-person follow camera, plus a key (`C`) to toggle a top view |
-| Materials and textures | Textures and materials on all assets |
-| Lighting (min. 2 types) | Directional light and point light |
-| Animation | Duck bob animation while running |
-| User interaction (min. 2 types) | Keyboard (movement, jump, camera toggle) and mouse (menu and UI buttons) |
-| Informative UI | Duckling counter, score, game over screen, achievement popup |
-| Help feature | Help / Controls panel listing the controls |
+| 3D objects (min. 5 distinct assets) | `Player` (`duck.gltf` model or capsule + beak), `Duckling.prefab` (`duckliings.gltf` model or sphere + beak), `LowObstacle.prefab`, `MediumObstacle.prefab`, `TallObstacle.prefab`, `RoadChunk.prefab` (`RoadSurface`, `GrassLeft`, `GrassRight`, walls, and scenery prefabs from `assets.fbx` such as `Willow_Tree`, `Tree2`, flowers) |
+| Transformations | **Translation:** forward/lane movement (`PlayerController.cs`), pooled repositioning (`RoadSpawner.cs`, `ObstacleSpawner.cs`, `DucklingSpawner.cs`, `DucklingTrail.cs`), camera tracking (`CameraFollow.cs`). **Rotation:** lane-switch tilt (`PlayerController.cs` via `rb.MoveRotation`), camera `LookAt` (`CameraFollow.cs`). **Scaling:** duckling squash-and-restore on collect (`Duckling.cs`), achievement popup scale-in (`AchievementPopup.cs`) |
+| Camera and navigation | Follow camera behind the duck (`offset = (0, 4, -7)`) with `C` key toggle to top view (`topViewOffset = (0, 15, -3)`) in `CameraFollow.cs`; freezes on `GameOver` |
+| Materials and textures | Imported texture images are used on the scenery pack (`assets.fbx` prefabs via `Assets/Materials/*.png` & `Assets/Materials/Materials/*.mat`) and embedded textures inside `duck.gltf` / `duckliings.gltf`. **Plain colors / default material (no texture yet):** `RoadSurface`, `GrassLeft`/`GrassRight` (`Mat_Grass.mat`), `Mat_Beak.mat`, `Mat_Particle.mat`, and the primitive obstacle prefabs (`LowObstacle`, `MediumObstacle`, `TallObstacle`) |
+| Lighting (min. 2 types) | `Directional Light` (Directional) and `Player/Point Light` (Point, warm color, range `8`, intensity `3`) in `Assets/Scenes/SampleScene.unity` |
+| Animation | `DuckBob.cs` sine-wave bob while running on the ground, `DucklingIdleJump.cs` idle hop for uncollected ducklings, lane tilt (`PlayerController.cs`), squash-and-restore (`Duckling.cs`), and popup scale-in (`AchievementPopup.cs`) |
+| User interaction (min. 2 types) | Keyboard via New Input System (`Keyboard.current`: movement, jump, camera toggle, menu cursor navigation, `Enter` select) and mouse via `EventSystem` + `InputSystemUIInputModule` (hover and click on `Start`, `Help`, `Close`, `Restart`) |
+| Informative UI | Pixel-art theme using `PixelifySans SDF` (`RASTER_HINTED`, `Point` filtering), `Display-screen.jpeg` background, `title-card.png` card sprite, and `PixelCursor.png`. Screens: HUD (`Ducklings: N`, `Score: N`), left-aligned start menu (`MenuPanel` with `DUCK RUNNER`, `Best: N`, `Start`, `Help`), game over screen (`GameOverPanel` with `Score`, `Best`, `Ducklings`, `Restart`), and achievement popup (`AchievementPopupPanel`) |
+| Help feature | `HelpPanel` opened via the `Help` button and closed via `Close`, listing `A`/`D` or arrows, `Space`, `C`, and the one-line goal |
 
 ## Bonus Features
 
 | Feature | Implementation |
 |---|---|
-| AI Integration | Collected ducklings follow the duck: each one copies the duck's lane and jump height with a per-duckling delay |
-| Physics Simulation | The duck jumps with a Rigidbody, gravity and impulse force; collisions with obstacles and ducklings use Unity physics |
+| Physics Simulation | `Player` uses a non-kinematic `Rigidbody` with gravity, `ForceMode.Impulse` jump, `linearVelocity` movement, `MoveRotation` tilt, and `ContinuousDynamic` collision detection (`PlayerController.cs`). Obstacle hits use `CapsuleCollider`/`BoxCollider` collisions; duckling collection uses a trigger `SphereCollider`. |
+| Particle System | `EffectsManager.cs` drives 3 pooled Unity `ParticleSystem` objects (`CollectBurst`, `LandDust`, `HitBurst`) using `Mat_Particle.mat` (`Universal Render Pipeline/Particles/Unlit`) and `Simulation Space = World`. Zero runtime `Instantiate`/`Destroy`. |
 
-_(Update these tables to match what is actually finished.)_
+*(Note: collected ducklings follow behind the duck via `DucklingTrail.cs`, which is a delayed copy of the duck's lane (`X`) and jump height (`Y`) using a timestamped position history — not pathfinding or ML.)*
 
 ---
 
@@ -128,10 +139,21 @@ _(Update these tables to match what is actually finished.)_
 
 ```
 .
-├── Assets/            # Unity assets, scripts, scenes, prefabs
+├── Assets/
+│   ├── Materials/         # Materials and imported texture images
+│   ├── Pixelify_Sans/     # Static TTFs, OFL.txt, and PixelifySans SDF font asset
+│   ├── Prefabs/           # RoadChunk, Duckling, Low/Medium/TallObstacle, imported models/props
+│   ├── Scenes/            # SampleScene.unity
+│   ├── Scripts/           # 15 C# scripts (gameplay, pooling, trail, effects, UI, cursor)
+│   ├── Settings/          # URP pipeline and volume profile assets
+│   ├── UI/                # PixelCursor.png sprite
+│   ├── Display-screen.jpeg
+│   └── title-card.png
 ├── docs/
-│   ├── TASK_DISTRIBUTION.md   # Task checklist
-│   └── HANDOFF.md             # Handoff note from Dev A to Dev B
+│   ├── HANDOFF.md 
+│   └── TASK_DISTRIBUTION.md   # Task checklist
+├── Packages/
+├── ProjectSettings/
 └── README.md
 ```
 
@@ -139,19 +161,33 @@ _(Update these tables to match what is actually finished.)_
 
 ## Asset Sources
 
-Required by the course rules. Fill in every asset that is used (for example, textures).
+Required by the course rules.
 
 | Asset | Source | License |
 |---|---|---|
-| _(example: road texture)_ | _(URL)_ | _(example: CC0)_ |
-| _(example: tree texture)_ | _(URL)_ | _(fill in)_ |
+| `Assets/Pixelify_Sans/` (`PixelifySans-Regular.ttf`) | Copyright 2021 The Pixelify Sans Project Authors (https://github.com/eifetx/Pixelify-Sans) | SIL Open Font License, Version 1.1 (`Assets/Pixelify_Sans/OFL.txt`) |
+| `Assets/Display-screen.jpeg` | TODO: fill in | TODO: fill in |
+| `Assets/title-card.png` | TODO: fill in | TODO: fill in |
+| `Assets/Prefabs/duck.gltf` | TODO: fill in | TODO: fill in |
+| `Assets/Prefabs/duckliings.gltf` | TODO: fill in | TODO: fill in |
+| `Assets/Prefabs/assets.fbx` (and pack textures in `Assets/Materials/`: `Building.png`, `Campsite.png`, `Extra_Assets.png`, `Flowers.png`, `GirlAdventurer.png`, `Gradiant_Maple.png`, `GuyAdventurer.png`, `Rocks.png`, `Tree_Gradiant.png`, `Wood.png`) | TODO: fill in | TODO: fill in |
+| `Assets/Prefabs/road_assets/` and `Assets/Materials/road_textures/` | TODO: fill in | TODO: fill in |
+| `Assets/Materials/minecraft_cube_x_iayseozdemir_baseColor.jpeg` | TODO: fill in | TODO: fill in |
+| `Assets/UI/PixelCursor.png` | Generated in Unity Editor for this project | Project asset |
 
 ## Use of AI
 
 As required, the use of generative AI is stated here. All team members understand and can explain the code that is used.
 
-- Tool used: _(example: Claude)_
-- Used for: _(example: project planning, task breakdown, help writing code)_
+- Tool used: Antigravity (Gemini)
+- Used for:
+  - Project planning, task breakdown, documentation, and bug/asset audits (`docs/HANDOFF.md`, `README.md`).
+  - Standalone cosmetic and UI helper scripts (with exact file locations and affected code):
+    - `Assets/Scripts/DucklingIdleJump.cs` — idle hop for uncollected ducklings (`Mathf.Abs(Mathf.Sin(timer)) * jumpHeight` on the duckling's visual child).
+    - `Assets/Scripts/DuckBob.cs` — vertical sine-wave bob while running on the ground (`Mathf.Sin(bobTime) * amplitude` on `Player/Visual`).
+    - `Assets/Scripts/EffectsManager.cs` — pooled particle bursts via `PlayCollect`, `PlayLand`, and `PlayHit` (called from one line in `Assets/Scripts/Duckling.cs` line 41 and `Assets/Scripts/PlayerController.cs` line 152).
+    - `Assets/Scripts/AchievementPopup.cs` — scale-in popup banner triggered once per run at `5`, `25`, and `50` ducklings (`GameManager.Instance.DucklingCount`).
+    - `Assets/Scripts/MenuCursor.cs` — keyboard (`W`/`S`, arrows, `Enter`) and mouse-hover cursor logic for `MenuPanel`, `GameOverPanel`, and `HelpPanel` buttons.
 
 ## References
 

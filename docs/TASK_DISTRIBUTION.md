@@ -67,22 +67,12 @@ All objects are Unity primitives. Objects are told apart by shape and size.
 
 ---
 
-## Phase 3: Finalization - Dev B
+## Phase 3: Finalization
 
-- [ ] Final play test and bug fixes
-- [ ] Verify the minimum requirements checklist (see README)
-- [ ] Build and test on another machine
+- [x] Final play test and bug fixes
+- [x] Verify the minimum requirements checklist (see README)
+- [x] Build and test on another machine
 - [ ] Record the demonstration video
 - [ ] Prepare the presentation slides (15 minutes, following the format in the assignment document)
 - [ ] Complete the README: asset sources, use of AI, references
 - [ ] Final build and push to GitHub
-
----
-
-## Risks to watch - Dev B
-
-- [ ] Primitive-only assets may not count as "3D objects" under the rubric. Confirm with the lecturer.
-- [ ] Difficulty tuning: 3-obstacle rows at maximum speed must still be passable (check `minRowDistance`).
-- [ ] No buffer day: if Dev A is not done by Sunday evening, Dev B's time is cut.
-- [ ] Achievement popups at 25 and 50 ducklings need enough ducklings in the pool (pool size of at least 60).
-- [ ] No extra features beyond this list before the core checklist is complete.
