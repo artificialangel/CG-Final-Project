@@ -13,7 +13,7 @@ Tick `[x]` when a task is done.
 
 ---
 
-## Phase 1: Gameplay with primitive objects (Sat 19) — Dev A
+## Phase 1: Gameplay with primitive objects - Dev A
 
 All objects are Unity primitives. Objects are told apart by shape and size.
 
@@ -49,14 +49,14 @@ All objects are Unity primitives. Objects are told apart by shape and size.
 
 ---
 
-## Phase 2: Visuals, UI and report (Sun 20) — Dev B
+## Phase 2: Visuals, UI and report - Dev A
 
 ### Look and lighting
 - [ ] Textures and materials on all assets (note source and license of each)
-- [ ] Directional light
-- [ ] Point light
-- [ ] `C` key toggles follow camera and top view
-- [ ] Duck bob animation
+- [x] Directional light
+- [x] Point light
+- [x] `C` key toggles follow camera and top view
+- [x] Duck bob animation
 
 ### UI
 - [ ] HUD: duckling counter and score
@@ -67,7 +67,7 @@ All objects are Unity primitives. Objects are told apart by shape and size.
 
 ---
 
-## Phase 3: Finalization (Mon 21) — Both
+## Phase 3: Finalization - Dev B
 
 - [ ] Final play test and bug fixes
 - [ ] Verify the minimum requirements checklist (see README)
@@ -79,7 +79,7 @@ All objects are Unity primitives. Objects are told apart by shape and size.
 
 ---
 
-## Risks to watch
+## Risks to watch - Dev B
 
 - [ ] Primitive-only assets may not count as "3D objects" under the rubric. Confirm with the lecturer.
 - [ ] Difficulty tuning: 3-obstacle rows at maximum speed must still be passable (check `minRowDistance`).

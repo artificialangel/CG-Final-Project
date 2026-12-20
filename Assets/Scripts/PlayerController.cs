@@ -110,7 +110,7 @@ public class PlayerController : MonoBehaviour
         rb.MoveRotation(Quaternion.Euler(0f, 0f, currentTilt));
     }
 
-    private bool IsGrounded()
+    public bool IsGrounded()
     {
         return Physics.Raycast(rb.position, Vector3.down, groundCheckDistance);
     }
