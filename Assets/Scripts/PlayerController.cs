@@ -76,13 +76,15 @@ public class PlayerController : MonoBehaviour
         {
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
-            rb.isKinematic = true;
+            rb.constraints = RigidbodyConstraints.FreezeAll;
             return;
         }
 
-        if (rb.isKinematic)
+        if (rb.constraints != RigidbodyConstraints.FreezeRotation)
         {
-            rb.isKinematic = false;
+            rb.constraints = RigidbodyConstraints.FreezeRotation;
+            rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+            rb.WakeUp();
         }
 
         float targetX = currentLane * laneDistance;
@@ -139,8 +141,14 @@ public class PlayerController : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        if (GameManager.Instance != null && !GameManager.Instance.IsPlaying)
+        {
+            return;
+        }
+
         if (collision.gameObject.CompareTag("Obstacle"))
         {
+            Debug.Log($"[ObstacleHit] {collision.gameObject.name}");
             collision.gameObject.SetActive(false);
 
             if (ducklingTrail != null && ducklingTrail.RemoveLast())
@@ -150,7 +158,7 @@ public class PlayerController : MonoBehaviour
 
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
-            rb.isKinematic = true;
+            rb.constraints = RigidbodyConstraints.FreezeAll;
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.EndGame();

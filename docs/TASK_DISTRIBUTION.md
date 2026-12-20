@@ -13,7 +13,7 @@ Tick `[x]` when a task is done.
 
 ---
 
-## Phase 1: Gameplay with primitive objects - Dev A
+## Phase 1: Gameplay with primitive objects
 
 All objects are Unity primitives. Objects are told apart by shape and size.
 
@@ -49,7 +49,7 @@ All objects are Unity primitives. Objects are told apart by shape and size.
 
 ---
 
-## Phase 2: Visuals, UI and report - Dev A
+## Phase 2: Visuals, UI and report
 
 ### Look and lighting
 - [ ] Textures and materials on all assets (note source and license of each)

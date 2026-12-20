@@ -133,6 +133,14 @@ public class ObstacleSpawner : MonoBehaviour
         for (int i = 0; i < count; i++)
         {
             GameObject instance = Instantiate(prefab, Vector3.zero, prefab.transform.rotation, transform);
+            if (!instance.CompareTag("Obstacle"))
+            {
+                instance.tag = "Obstacle";
+            }
+            if (instance.GetComponent<Collider>() == null)
+            {
+                instance.AddComponent<BoxCollider>();
+            }
             instance.SetActive(false);
             pool.Add(instance);
         }
