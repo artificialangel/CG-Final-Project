@@ -149,6 +149,7 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.CompareTag("Obstacle"))
         {
             Debug.Log($"[ObstacleHit] {collision.gameObject.name}");
+            if (EffectsManager.Instance != null) EffectsManager.Instance.PlayHit(collision.transform.position);
             collision.gameObject.SetActive(false);
 
             if (ducklingTrail != null && ducklingTrail.RemoveLast())

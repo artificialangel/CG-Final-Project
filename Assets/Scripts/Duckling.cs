@@ -38,6 +38,7 @@ public class Duckling : MonoBehaviour
 
         isCollected = true;
         IsTrailing = true;
+        if (EffectsManager.Instance != null) EffectsManager.Instance.PlayCollect(transform.position);
 
         if (ducklingCollider != null)
         {

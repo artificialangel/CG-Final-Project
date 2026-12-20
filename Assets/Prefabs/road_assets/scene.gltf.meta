@@ -1,0 +1,151 @@
+fileFormatVersion: 2
+guid: 1a3661f9c779a3d4f86876a5c68297a6
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Prefabs\road_assets\scene.bin
+    assetPath: Assets\Prefabs\road_assets\scene.bin
+  - type: 0
+    originalUri: Assets\Prefabs\road_assets\textures\Material.001_baseColor.png
+    assetPath: 
+  - type: 0
+    originalUri: Assets\Prefabs\road_assets\textures\Material.001_emissive.png
+    assetPath: 
+  - type: 0
+    originalUri: Assets\Prefabs\road_assets\textures\Material.002_baseColor.jpeg
+    assetPath: 
+  - type: 0
+    originalUri: Assets\Prefabs\road_assets\textures\Material.003_baseColor.jpeg
+    assetPath: 
+  - type: 0
+    originalUri: Assets\Prefabs\road_assets\textures\Material.004_baseColor.jpeg
+    assetPath: 
+  - type: 0
+    originalUri: Assets\Prefabs\road_assets\textures\Material.004_normal.png
+    assetPath: 
+  - type: 0
+    originalUri: Assets\Prefabs\road_assets\textures\Material.005_baseColor.jpeg
+    assetPath: 
+  - type: 0
+    originalUri: Assets\Prefabs\road_assets\textures\Material.006_baseColor.jpeg
+    assetPath: 
+  - type: 0
+    originalUri: Assets\Prefabs\road_assets\textures\Material.006_normal.png
+    assetPath: 
+  - type: 0
+    originalUri: Assets\Prefabs\road_assets\textures\Material.007_baseColor.jpeg
+    assetPath: 
+  reportItems:
+  - type: 0
+    code: 43
+    messages:
+    - Cannot find resource at path Assets\Prefabs\road_assets\textures\Material.001_baseColor.png
+    - Assets\Prefabs\road_assets\textures\Material.001_baseColor.png
+  - type: 0
+    code: 43
+    messages:
+    - Cannot find resource at path Assets\Prefabs\road_assets\textures\Material.001_emissive.png
+    - Assets\Prefabs\road_assets\textures\Material.001_emissive.png
+  - type: 0
+    code: 43
+    messages:
+    - Cannot find resource at path Assets\Prefabs\road_assets\textures\Material.002_baseColor.jpeg
+    - Assets\Prefabs\road_assets\textures\Material.002_baseColor.jpeg
+  - type: 0
+    code: 43
+    messages:
+    - Cannot find resource at path Assets\Prefabs\road_assets\textures\Material.003_baseColor.jpeg
+    - Assets\Prefabs\road_assets\textures\Material.003_baseColor.jpeg
+  - type: 0
+    code: 43
+    messages:
+    - Cannot find resource at path Assets\Prefabs\road_assets\textures\Material.004_baseColor.jpeg
+    - Assets\Prefabs\road_assets\textures\Material.004_baseColor.jpeg
+  - type: 0
+    code: 43
+    messages:
+    - Cannot find resource at path Assets\Prefabs\road_assets\textures\Material.004_normal.png
+    - Assets\Prefabs\road_assets\textures\Material.004_normal.png
+  - type: 0
+    code: 43
+    messages:
+    - Cannot find resource at path Assets\Prefabs\road_assets\textures\Material.005_baseColor.jpeg
+    - Assets\Prefabs\road_assets\textures\Material.005_baseColor.jpeg
+  - type: 0
+    code: 43
+    messages:
+    - Cannot find resource at path Assets\Prefabs\road_assets\textures\Material.006_baseColor.jpeg
+    - Assets\Prefabs\road_assets\textures\Material.006_baseColor.jpeg
+  - type: 0
+    code: 43
+    messages:
+    - Cannot find resource at path Assets\Prefabs\road_assets\textures\Material.006_normal.png
+    - Assets\Prefabs\road_assets\textures\Material.006_normal.png
+  - type: 0
+    code: 43
+    messages:
+    - Cannot find resource at path Assets\Prefabs\road_assets\textures\Material.007_baseColor.jpeg
+    - Assets\Prefabs\road_assets\textures\Material.007_baseColor.jpeg
+  - type: 0
+    code: 45
+    messages:
+    - 0
+  - type: 0
+    code: 45
+    messages:
+    - 1
+  - type: 0
+    code: 45
+    messages:
+    - 2
+  - type: 0
+    code: 45
+    messages:
+    - 3
+  - type: 0
+    code: 45
+    messages:
+    - 4
+  - type: 0
+    code: 45
+    messages:
+    - 5
+  - type: 0
+    code: 45
+    messages:
+    - 6
+  - type: 0
+    code: 45
+    messages:
+    - 7
+  - type: 0
+    code: 45
+    messages:
+    - 8
+  - type: 0
+    code: 45
+    messages:
+    - 9
