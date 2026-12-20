@@ -80,6 +80,11 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        if (rb.isKinematic)
+        {
+            rb.isKinematic = false;
+        }
+
         float targetX = currentLane * laneDistance;
         float diffX = targetX - rb.position.x;
         float nextX = Mathf.MoveTowards(rb.position.x, targetX, laneSwitchSpeed * Time.fixedDeltaTime);

@@ -1,16 +1,18 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
     public enum GameState
     {
+        Menu,
         Playing,
         GameOver
     }
 
     public static GameManager Instance { get; private set; }
 
-    public GameState CurrentState { get; private set; } = GameState.Playing;
+    public GameState CurrentState { get; private set; } = GameState.Menu;
     public bool IsPlaying => CurrentState == GameState.Playing;
     public int DucklingCount { get; private set; }
 
@@ -23,7 +25,22 @@ public class GameManager : MonoBehaviour
         }
 
         Instance = this;
+        CurrentState = GameState.Menu;
+    }
+
+    public void StartGame()
+    {
+        if (CurrentState == GameState.Playing)
+        {
+            return;
+        }
+
         CurrentState = GameState.Playing;
+    }
+
+    public void RestartGame()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void SetDucklingCount(int count)

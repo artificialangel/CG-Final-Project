@@ -59,11 +59,11 @@ All objects are Unity primitives. Objects are told apart by shape and size.
 - [x] Duck bob animation
 
 ### UI
-- [ ] HUD: duckling counter and score
-- [ ] Start menu (Start, Help buttons)
-- [ ] Game over screen with Restart button
-- [ ] Help / Controls panel
-- [ ] Achievement logic and popup (only at 5, 25 and 50 ducklings)
+- [x] HUD: duckling counter and score
+- [x] Start menu (Start, Help buttons)
+- [x] Game over screen with Restart button
+- [x] Help / Controls panel
+- [x] Achievement logic and popup (only at 5, 25 and 50 ducklings)
 
 ---
 
