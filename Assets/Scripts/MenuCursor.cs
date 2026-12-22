@@ -112,6 +112,46 @@ public class MenuCursor : MonoBehaviour
         }
     }
 
+    public Button[] Items => items;
+
+    public void AddItem(Button btn)
+    {
+        if (btn == null)
+        {
+            return;
+        }
+
+        int newIndex = items != null ? items.Length : 0;
+        Button[] updated = new Button[newIndex + 1];
+        if (items != null)
+        {
+            System.Array.Copy(items, updated, items.Length);
+        }
+        updated[newIndex] = btn;
+        items = updated;
+
+        Navigation nav = btn.navigation;
+        nav.mode = Navigation.Mode.None;
+        btn.navigation = nav;
+
+        EventTrigger trigger = btn.GetComponent<EventTrigger>();
+        if (trigger == null)
+        {
+            trigger = btn.gameObject.AddComponent<EventTrigger>();
+        }
+        trigger.triggers.Clear();
+
+        int capturedIndex = newIndex;
+        EventTrigger.Entry enterEntry = new EventTrigger.Entry
+        {
+            eventID = EventTriggerType.PointerEnter
+        };
+        enterEntry.callback.AddListener(_ => SetSelectedIndex(capturedIndex));
+        trigger.triggers.Add(enterEntry);
+
+        ApplyVisuals();
+    }
+
     public void SetSelectedIndex(int index)
     {
         if (items == null || items.Length == 0)

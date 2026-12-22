@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
     public GameState CurrentState { get; private set; } = GameState.Menu;
     public bool IsPlaying => CurrentState == GameState.Playing;
     public int DucklingCount { get; private set; }
+    public int MaxDucklingCount { get; private set; }
 
     private void Awake()
     {
@@ -35,6 +36,7 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        MaxDucklingCount = 0;
         CurrentState = GameState.Playing;
     }
 
@@ -46,6 +48,10 @@ public class GameManager : MonoBehaviour
     public void SetDucklingCount(int count)
     {
         DucklingCount = Mathf.Max(0, count);
+        if (DucklingCount > MaxDucklingCount)
+        {
+            MaxDucklingCount = DucklingCount;
+        }
         Debug.Log($"Ducklings: {DucklingCount}");
     }
 

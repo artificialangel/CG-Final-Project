@@ -567,7 +567,7 @@ MonoBehaviour:
   maxForwardSpeed: 20
   laneDistance: 2
   laneSwitchSpeed: 12
-  jumpForce: 6.5
+  jumpForce: 11.5
   groundCheckDistance: 1.15
   tiltAngle: 15
   tiltSpeed: 12

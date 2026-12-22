@@ -13,7 +13,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float laneSwitchSpeed = 12f;
 
     [Header("Jump")]
-    [SerializeField] private float jumpForce = 6.5f;
+    [SerializeField] private float jumpForce = 11.5f;
+    [SerializeField] private float extraGravity = 20.19f;
     [SerializeField] private float groundCheckDistance = 1.15f;
 
     [Header("Tilt")]
@@ -110,6 +111,11 @@ public class PlayerController : MonoBehaviour
                 }
                 rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             }
+        }
+
+        if (extraGravity > 0f)
+        {
+            rb.AddForce(Vector3.down * extraGravity, ForceMode.Acceleration);
         }
 
         float targetTilt = Mathf.Abs(diffX) > 0.05f ? -Mathf.Sign(diffX) * tiltAngle : 0f;
