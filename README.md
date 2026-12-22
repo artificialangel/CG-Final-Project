@@ -191,4 +191,7 @@ As required, the use of generative AI is stated here. All team members understan
 
 ## References
 
-- _(fill in tutorials, documentation, or reference repositories that were used)_
+- https://sketchfab.com/3d-models/low-road-e353f90e42b542689bade5e3f714f710
+- https://sketchfab.com/3d-models/rubber-duck-3100647808744cadb13a6847eb721e3b
+- https://sketchfab.com/3d-models/minecraft-style-duck-blockbench-2c7fd8edfbb5490489fbdcc5855035bf
+- https://sketchfab.com/3d-models/low-poly-adventure-asset-pack-bda2fd1158df425fb703f53d926b1ec6
